@@ -24,7 +24,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.6'
+          # php-cs-fixer only parses syntax up to PHP 8.5 (it refuses to run on 8.6): move to 8.6 once a release supports it
+          php-version: '8.5'
           tools: composer
       - name: Install PHP-CS-Fixer
         run: composer install --working-dir=tools/php-cs-fixer --no-progress --prefer-dist
