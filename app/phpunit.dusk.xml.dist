@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Used by "php artisan dusk" instead of its default config. The JUnit report is configured here
+     because Symfony Console 8.2 rejects the log-junit command line option on "php artisan dusk". -->
+<phpunit backupGlobals="false"
+         beStrictAboutTestsThatDoNotTestAnything="false"
+         colors="true"
+         processIsolation="false"
+         stopOnError="false"
+         stopOnFailure="false"
+         cacheDirectory=".phpunit.cache"
+         backupStaticProperties="false">
+    <testsuites>
+        <testsuite name="Browser Test Suite">
+            <directory suffix="Test.php">./tests/Browser</directory>
+        </testsuite>
+    </testsuites>
+    <logging>
+        <junit outputFile="/tmp/dusk.phpunit.xml"/>
+    </logging>
+</phpunit>
