@@ -58,7 +58,7 @@
     "preferred-install": "dist",
     "sort-packages": true,
     "platform": {
-      "php": "8.5.13"
+      "php": "8.6.0"
     },
     "allow-plugins": {
       "composer/package-versions-deprecated": true
