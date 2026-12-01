@@ -118,7 +118,7 @@ jobs:
           docker exec app-container curl --retry 10 --retry-connrefused http://app-container:8000 > /dev/null
           docker exec app-container curl --retry 10 --retry-connrefused http://selenium:4444 > /dev/null
       - name: Run Dusk tests
-        run: docker exec app-container php artisan dusk --log-junit /tmp/dusk.phpunit.xml
+        run: docker exec app-container php artisan dusk
       - name: Collect artifacts
         if: always()
         run: |
