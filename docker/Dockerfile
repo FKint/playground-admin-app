@@ -3,10 +3,9 @@
 ##################
 # Based on: https://github.com/laradock/php-fpm/blob/master/Dockerfile-74
 # and https://github.com/laradock/laradock/blob/master/php-fpm/Dockerfile
-FROM php:8.5.13-fpm AS php-fpm
+FROM php:8.6.0-fpm AS php-fpm
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && \
-    pecl channel-update pecl.php.net && \
     apt-get install -y --no-install-recommends \
         apt-utils \
         curl \
@@ -17,9 +16,10 @@ RUN apt-get update && \
         libfreetype6-dev \
         libssl-dev \
         libmcrypt-dev \
+        libonig-dev \
         libzip-dev zip unzip && \
     rm -rf /var/lib/apt/lists/*
-RUN docker-php-ext-install pdo_mysql && \
+RUN docker-php-ext-install pdo_mysql mbstring && \
     docker-php-ext-configure gd \
         --with-jpeg \
         --with-freetype && \
