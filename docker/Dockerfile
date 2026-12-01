@@ -30,7 +30,7 @@ RUN docker-php-ext-install pdo_mysql && \
 #################################
 # Composer PHP packages builder #
 #################################
-FROM composer:2.11.0 AS composer-builder
+FROM composer:2.11.3 AS composer-builder
 WORKDIR /root/app 
 COPY app/composer.json /root/app/composer.json
 COPY app/composer.lock /root/app/composer.lock
@@ -40,7 +40,7 @@ RUN composer install --no-interaction --no-progress --no-dev --optimize-autoload
 #############################################
 # Composer PHP packages builder for testing #
 #############################################
-FROM composer:2.11.0 AS composer-builder-test
+FROM composer:2.11.3 AS composer-builder-test
 WORKDIR /root/app
 COPY app/composer.json /root/app/composer.json
 COPY app/composer.lock /root/app/composer.lock
@@ -52,7 +52,7 @@ RUN composer install --no-interaction --no-progress --optimize-autoloader --no-s
 ##############################
 # NPM package Assets builder #
 ##############################
-FROM node:26.13.0-alpine3.24 AS npm-builder
+FROM node:26.13.1-alpine3.24 AS npm-builder
 RUN apk add yarn
 WORKDIR /root/app
 COPY app/yarn.lock /root/app/yarn.lock
@@ -97,7 +97,7 @@ COPY --chown=www-data:www-data --from=version /version/ ./
 ##############
 # Nginx PROD #
 ##############
-FROM nginx:1.31.9-alpine AS nginx-prod
+FROM nginx:1.31.10-alpine AS nginx-prod
 WORKDIR /var/www
 COPY --chown=nginx:nginx app/public ./public
 COPY --chown=nginx:nginx --from=npm-builder /root/app/public ./public
@@ -105,7 +105,7 @@ COPY --chown=nginx:nginx --from=npm-builder /root/app/public ./public
 #############
 # Nginx DEV #
 #############
-FROM nginx:1.31.9-alpine AS nginx-dev
+FROM nginx:1.31.10-alpine AS nginx-dev
 WORKDIR /var/www
 COPY --chown=nginx:nginx app/public ./public
 COPY --chown=nginx:nginx --from=npm-builder /root/app/public ./public

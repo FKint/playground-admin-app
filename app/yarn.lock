@@ -268,9 +268,9 @@ bootstrap-icons@^1.13.2:
   integrity sha512-fAU1Ly3dH7hwRg+CB8EZ0Vl0fF80zgXHeUVJyfUOKzoURr+TbwISbCW5tKUoQLERaWYG2emTCybcPbD96hdD1A==
 
 bootstrap@^5:
-  version "5.3.8"
-  resolved "https://registry.yarnpkg.com/bootstrap/-/bootstrap-5.3.8.tgz#6401a10057a22752d21f4e19055508980656aeed"
-  integrity sha512-HP1SZDqaLDPwsNiqRqi5NcP0SSXciX2s9E+RyqJIIqGo+vJeN5AJVM98CXmW/Wux0nQ5L7jeWUdplCEf0Ee+tg==
+  version "5.3.9"
+  resolved "https://registry.yarnpkg.com/bootstrap/-/bootstrap-5.3.9.tgz#08e4c0e371fc43ab2c501cd2d3be445739cd8b13"
+  integrity sha512-20cU0rcfw8WdxtVbmfU+xT2EjvVTw9Ror/h1Qvd7DXCujRg8OO9mdBCsmTHdJFf3BuadmBNJtgIuUXsBqSkk/w==
 
 brotli@^1.3.2:
   version "1.3.3"
@@ -296,25 +296,25 @@ core-util-is@~1.0.0:
   resolved "https://registry.yarnpkg.com/core-util-is/-/core-util-is-1.0.3.tgz#a6042d3634c2b27e9328f837b965fac83808db85"
   integrity sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ==
 
-datatables.net-bs5@^3.1, datatables.net-bs5@^3.1.5:
-  version "3.1.5"
-  resolved "https://registry.yarnpkg.com/datatables.net-bs5/-/datatables.net-bs5-3.1.5.tgz#660fd3b6fcc386d9717c3f023ad02fe44e81b200"
-  integrity sha512-eGSe7DVcqqI0RKtrjgzFVqqCZoltJSahAKLCJ0nH0WzSfVclhD8maoGbbz/JJQXky1H9c+vzAnbmAevYRBjxOw==
+datatables.net-bs5@^3.1, datatables.net-bs5@^3.1.6:
+  version "3.1.6"
+  resolved "https://registry.yarnpkg.com/datatables.net-bs5/-/datatables.net-bs5-3.1.6.tgz#ab4f6f1b4ff5fdc2e6c8440bf6ecb0bcd64df6ad"
+  integrity sha512-1ajIPTG2t7SdKh4ggd1hPtfpjubDDor2V2g3tunQ1fN9VYIQV7hyBQcy1p8DOF5JwXUAAe/iiPRBvNMJaNS9uw==
   dependencies:
-    datatables.net "3.1.5"
+    datatables.net "3.1.6"
 
-datatables.net-buttons-bs5@^4.1.3:
-  version "4.1.3"
-  resolved "https://registry.yarnpkg.com/datatables.net-buttons-bs5/-/datatables.net-buttons-bs5-4.1.3.tgz#92f951d738bd9b887ce61e23ddf166fb6032eacb"
-  integrity sha512-HJilLASEsVG6fcUxnRLlgO68UMkeKoU/YPLb+M4rGuAXO+6TJcjgZtt512hvdjtNrUOvDmED1bZHjj2e1eQwPw==
+datatables.net-buttons-bs5@^4.1.4:
+  version "4.1.4"
+  resolved "https://registry.yarnpkg.com/datatables.net-buttons-bs5/-/datatables.net-buttons-bs5-4.1.4.tgz#0c3fe677ea0a57d167393c2d12cc9b53cc29921a"
+  integrity sha512-e0LDHUUKtuqiyrvZx6eYcDknciGL3sQucIGRZ5p0GYqfICbM1fG2ye8Y5jZUDY3PDW0CQaA7JS7ENHNe+YM9gQ==
   dependencies:
     datatables.net-bs5 "^3.1"
-    datatables.net-buttons "4.1.3"
+    datatables.net-buttons "4.1.4"
 
-datatables.net-buttons@4.1.3, datatables.net-buttons@^4.1.2:
-  version "4.1.3"
-  resolved "https://registry.yarnpkg.com/datatables.net-buttons/-/datatables.net-buttons-4.1.3.tgz#24b7490e4c556bd805328e75256ed864300be82b"
-  integrity sha512-8ss6wBBfh5RUUYzNtbV+USx7L3Neu+KdjT+VU2by5HIEDZ0cf1xz0MNiIHUp3aPpN0tyMB5e0M9Vp2YGCEACPQ==
+datatables.net-buttons@4.1.4, datatables.net-buttons@^4.1.2:
+  version "4.1.4"
+  resolved "https://registry.yarnpkg.com/datatables.net-buttons/-/datatables.net-buttons-4.1.4.tgz#209c4234eaebae7a3e2f9dcf9da3f92c82cc2c15"
+  integrity sha512-OvJ9q1u3OSuZP+9WXQPFrWMbeOaG2BZ5YgbtYMnAg5dQNlivZ6Xi0r/Ugvu0XFvbpiTftG+GD8tndpcTug33kA==
   dependencies:
     datatables.net "^3.1"
 
@@ -325,10 +325,10 @@ datatables.net-plugins@^3.1.2:
   dependencies:
     datatables.net "^3"
 
-datatables.net@3.1.5, datatables.net@^3, datatables.net@^3.1, datatables.net@^3.1.4:
-  version "3.1.5"
-  resolved "https://registry.yarnpkg.com/datatables.net/-/datatables.net-3.1.5.tgz#aea72d23adb015ff2b98e35fc38e1d23f2fd7a57"
-  integrity sha512-phu9fVz1cOhD7kZDO5Ztj15qwghCkmdwX5AezLi+PxfMtnFAq0itpewvXzdwdr6bOwPqO2zuXsXWUU5x3wQptw==
+datatables.net@3.1.6, datatables.net@^3, datatables.net@^3.1, datatables.net@^3.1.4:
+  version "3.1.6"
+  resolved "https://registry.yarnpkg.com/datatables.net/-/datatables.net-3.1.6.tgz#6f2991dfebf03fc35b225d0c284af59c94bc5cfa"
+  integrity sha512-gHQ2TCiDmN7t5FajFAnCiT8AYxLOtmVaDZELedy79mStrRqxJM7yIU/suknM77b5FeqXrHEYDsitAz8jZGJ1Dw==
 
 detect-libc@^2.0.3:
   version "2.1.2"
@@ -408,9 +408,9 @@ isarray@~1.0.0:
   integrity sha512-VLghIWNM6ELQzo7zwmcg0NmTVyWKYjvIeM83yjp0wRDTmUnrM678fQbcKBo6n2CJEF0szoG//ytg+TKla89ALQ==
 
 jquery@^4:
-  version "4.0.0"
-  resolved "https://registry.yarnpkg.com/jquery/-/jquery-4.0.0.tgz#95c33ac29005ff72ec444c5ba1cf457e61404fbb"
-  integrity sha512-TXCHVR3Lb6TZdtw1l3RTLf8RBWVGexdxL6AC8/e0xZKEpBflBsjh9/8LXw+dkNFuOyW9B7iB3O1sP7hS0Kiacg==
+  version "4.1.0"
+  resolved "https://registry.yarnpkg.com/jquery/-/jquery-4.1.0.tgz#b15839cd1ea0e555ee3dce856dd9568e1b81f504"
+  integrity sha512-tnN2N83S+xD3yhmdBP4nnJ1XOO0Fl586rG23FA5h/JAe8XN3W9a1zGwDMltBptn+UpcqEKicnO61+jQ0EiF2fw==
 
 jszip@^3.7.1:
   version "3.10.2"
