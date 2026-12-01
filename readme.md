@@ -48,14 +48,14 @@
 #### Certbot
 Certbot runs on the host, not in Docker. It uses the `standalone` authenticator, which needs port 80, so the hooks stop the `nginx` container before a renewal and start it again afterwards. nginx reads the certificates through the `${LE_DIR}:/etc/letsencrypt:ro` mount (`LE_DIR=/etc/letsencrypt` in `.env`), so restarting it loads the new certificate.
 
-* Install the official snap (the old `ppa:certbot/certbot` is deprecated; remove any apt `certbot` first): `snap install --classic certbot && ln -sf /snap/bin/certbot /usr/local/bin/certbot`
+* Install Ubuntu's own package: `apt-get update && apt-get install -y certbot` (4.0 on the server). Remove the old `ppa:certbot/certbot` first if present (`add-apt-repository --remove ppa:certbot/certbot`); it is deprecated. The official snap (`snap install --classic certbot`) also works, but the droplet timed out reaching the snap store.
 * Request the certificate (one `-d` per domain on the certificate):
     ```
     certbot certonly --authenticator standalone -d admin.jokkebrok.be \
       --pre-hook  "docker compose -f /root/playground-admin-app/docker/docker-compose.yml.production --project-name playgroundadminapp --project-directory /root/playground-admin-app stop nginx" \
       --post-hook "docker compose -f /root/playground-admin-app/docker/docker-compose.yml.production --project-name playgroundadminapp --project-directory /root/playground-admin-app start nginx"
     ```
-* Automatic renewal: the snap installs the systemd timer `snap.certbot.renew.timer`, which runs `certbot renew` twice a day; no cron entry is needed. Check with `systemctl list-timers --all | grep certbot`.
+* Automatic renewal: the package installs the systemd timer `certbot.timer`, which runs `certbot renew` twice a day; no cron entry is needed (`/etc/cron.d/certbot` does nothing on systemd hosts). Check with `systemctl list-timers --all | grep certbot`.
 * Test a renewal: `certbot renew --dry-run` (runs the hooks too, so nginx is down for a few seconds). Check the expiry dates with `certbot certificates`.
 * The hooks are saved in `/etc/letsencrypt/renewal/admin.jokkebrok.be.conf` (`pre_hook`, `post_hook`) when the certificate is first issued; changing this readme does not change them. To change them: `certbot reconfigure --cert-name admin.jokkebrok.be --pre-hook "..." --post-hook "..."` (certbot 2.3+, runs a test renewal first), or edit the `.conf` file and run `certbot renew --dry-run`.
 * Remove a domain: `certbot delete --cert-name <name>` if it has its own certificate; if it is one of several names on a certificate, re-run `certbot certonly --cert-name admin.jokkebrok.be` with `-d` for each domain to keep. nginx itself does not list the domains (`server_name localhost`, `default_server`): every name visitors use must be on the certificate, and `APP_URL` in `.laravel.env.production` should be the main domain.
