@@ -46,11 +46,44 @@
 * `ufw allow from 127.0.0.1 to 127.0.0.1 port 21001 proto tcp`
 
 #### Certbot
-* **TODO: update the docker-compose script**
-* Install `certbot`:
-    * `add-apt-repository ppa:certbot/certbot && apt-get update && apt-get install -y certbot && apt-get clean`
-    * `certbot certonly --authenticator standalone  -d admin.jokkebrok.be --pre-hook "docker compose -f /root/playground-admin-app/docker/docker-compose.yml.production --project-name playgroundadminapp --project-directory /root/playground-admin-app stop" --post-hook "docker compose -f /root/playground-admin-app/docker/docker-compose.yml.production  --project-name playgroundadminapp --project-directory /root/playground-admin-app start"`
-    * Add `certbot renew` to cron.
+Certbot runs on the host, not in Docker. It uses the `standalone` authenticator, which needs port 80, so the hooks stop the `nginx` container before a renewal and start it again afterwards. nginx reads the certificates through the `${LE_DIR}:/etc/letsencrypt:ro` mount (`LE_DIR=/etc/letsencrypt` in `.env`), so restarting it loads the new certificate.
+
+* Install: `apt-get update && apt-get install -y certbot` (the old `ppa:certbot/certbot` is deprecated).
+* Request the certificate (one `-d` per domain on the certificate):
+    ```
+    certbot certonly --authenticator standalone -d admin.jokkebrok.be \
+      --pre-hook  "docker compose -f /root/playground-admin-app/docker/docker-compose.yml.production --project-name playgroundadminapp --project-directory /root/playground-admin-app stop nginx" \
+      --post-hook "docker compose -f /root/playground-admin-app/docker/docker-compose.yml.production --project-name playgroundadminapp --project-directory /root/playground-admin-app start nginx"
+    ```
+* Automatic renewal: the apt package installs the systemd timer `certbot.timer`, which runs `certbot renew` twice a day; no cron entry is needed (`/etc/cron.d/certbot` does nothing on systemd hosts). Check with `systemctl list-timers --all | grep certbot`.
+* Test a renewal: `certbot renew --dry-run` (runs the hooks too, so nginx is down for a few seconds). Check the expiry dates with `certbot certificates`.
+* The hooks are saved in `/etc/letsencrypt/renewal/admin.jokkebrok.be.conf` (`pre_hook`, `post_hook`) when the certificate is first issued; changing this readme does not change them. To change them: `certbot reconfigure --cert-name admin.jokkebrok.be --pre-hook "..." --post-hook "..."` (certbot 2.3+, runs a test renewal first), or edit the `.conf` file and run `certbot renew --dry-run`.
+* Remove a domain: `certbot delete --cert-name <name>` if it has its own certificate; if it is one of several names on a certificate, re-run `certbot certonly --cert-name admin.jokkebrok.be` with `-d` for each domain to keep. nginx itself does not list the domains (`server_name localhost`, `default_server`): every name visitors use must be on the certificate, and `APP_URL` in `.laravel.env.production` should be the main domain.
+* Troubleshooting: *Could not bind TCP port 80* means nginx was still running, usually because the pre-hook failed (see `/var/log/letsencrypt/letsencrypt.log`). The hooks must use `docker compose` (v2) with `--project-directory`; old hooks with `docker-compose` (v1) and `--project-dir` fail with *Unsupported config option for services*.
+
+#### Certificate expiry email alerts
+Let's Encrypt no longer sends expiry emails (since June 2025). `deployment-scripts/check-cert-expiry.sh` checks the certificate nginx actually serves and sends an email when it expires within 21 days (certbot renews at 30 days left, so renewals have then failed for 9 days) or cannot be read.
+
+* Install a mailer: `apt-get install -y msmtp-mta` (provides `/usr/sbin/sendmail`).
+* Configure `/etc/msmtprc` (`chmod 600`; never commit the password) with an email provider's SMTP account. DigitalOcean blocks outgoing ports 25, 465 and 587 on droplets, so use the provider's port 2525 (e.g. Mailgun, SendGrid, Brevo):
+    ```
+    defaults
+    auth on
+    tls on
+    tls_trust_file /etc/ssl/certs/ca-certificates.crt
+    syslog LOG_MAIL
+
+    account default
+    host smtp.example.com
+    port 2525
+    from alerts@jokkebrok.be
+    user <smtp user>
+    password <smtp password>
+    ```
+* Test the mailer: `printf 'Subject: test\n\nTest mail\n' | sendmail you@example.com`
+* Test the script: `/root/playground-admin-app/deployment-scripts/check-cert-expiry.sh admin.jokkebrok.be you@example.com 365` always sends a mail (certificates last 90 days); without the `365` it should send nothing.
+* Schedule it (`crontab -e` as root): `0 7 * * * /root/playground-admin-app/deployment-scripts/check-cert-expiry.sh admin.jokkebrok.be you@example.com`
+* Optional: an external monitor (e.g. Red Sift Certificates Lite, or an uptime monitor with SSL expiry checks) also alerts when the whole server is down, which this script cannot.
 
 #### Configuration
 * Configure a `.env` file.
