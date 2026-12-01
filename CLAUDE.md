@@ -56,6 +56,10 @@ Source of truth is `readme.md` / CI; entries marked `(untested)` have not been r
 - A PR run can get stuck in `queued` with no jobs (seen for 2h+): the API refuses `cancel`/`force-cancel` (409 "has not been queued yet") and `rerun` (403 "already running"), and `ci.yml` has no `workflow_dispatch`. A new push supersedes it (`cancel-in-progress` for PRs), so push a real follow-up commit or cancel/re-run in the Actions UI; never an empty commit.
 - The main checkout's local `.git` can be a broken worktree pointer (host paths); use the GitHub API (`gh api`) for remote info (default branch is `master`).
 
+## Production
+- Certbot runs on the prod host (standalone, hooks stop/start the `nginx` service); the hooks live in `/etc/letsencrypt/renewal/admin.jokkebrok.be.conf` on the server, not in this repo, so readme edits don't change them. Renewals failed in 2026 because those saved hooks still used `docker-compose` v1 (see readme "Certbot").
+- `deployment-scripts/check-cert-expiry.sh` (daily cron, mails via msmtp): verified against a local `openssl s_server` with `CONNECT=localhost:<port> SENDMAIL=<stub>` (no mail when valid, mail when within N days or unreachable); not yet run on the server. Prod is a DigitalOcean droplet: outgoing SMTP 25/465/587 is blocked, so mail needs a provider's port 2525 (untested).
+
 ## Sandbox notes
 - macOS Claude sandbox: `gh`/Go TLS fails (`x509: OSStatus -26276`) unless `sandbox.enableWeakerNetworkIsolation: true` is set (see untracked `.claude/settings.local.json`); also list github/registry hosts in `sandbox.network.allowedDomains`.
 - macOS sandbox + yarn 1: the proxy randomly truncates registry JSON (~60KB) -> "malformed response from registry"; and writes to `.idea/` dirs are denied (EPERM when linking `iconv-lite`). Workaround that worked: run a patched copy of yarn's `cli.js` that retries when `params.json` body is a string, and `find <yarn cache>/v6 -name .idea -prune -exec rm -rf {} +` before install. Plain `yarn install` works outside the sandbox.
