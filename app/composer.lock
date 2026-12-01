@@ -6995,16 +6995,16 @@
         },
         {
             "name": "yajra/laravel-datatables-oracle",
-            "version": "v13.3.1",
+            "version": "v13.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yajra/laravel-datatables.git",
-                "reference": "76de727015b29ebaa4d50f91daab4199583989d7"
+                "reference": "b2e9cf83d4c964101b5d375dc0a8c8cbb544d13e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yajra/laravel-datatables/zipball/76de727015b29ebaa4d50f91daab4199583989d7",
-                "reference": "76de727015b29ebaa4d50f91daab4199583989d7",
+                "url": "https://api.github.com/repos/yajra/laravel-datatables/zipball/b2e9cf83d4c964101b5d375dc0a8c8cbb544d13e",
+                "reference": "b2e9cf83d4c964101b5d375dc0a8c8cbb544d13e",
                 "shasum": ""
             },
             "require": {
@@ -7072,7 +7072,7 @@
             ],
             "support": {
                 "issues": "https://github.com/yajra/laravel-datatables/issues",
-                "source": "https://github.com/yajra/laravel-datatables/tree/v13.3.1"
+                "source": "https://github.com/yajra/laravel-datatables/tree/v13.3.2"
             },
             "funding": [
                 {
@@ -7080,7 +7080,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-09-15T10:33:51+00:00"
+            "time": "2026-11-27T09:55:40+00:00"
         }
     ],
     "packages-dev": [
