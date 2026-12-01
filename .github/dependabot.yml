@@ -15,3 +15,7 @@ updates:
   - package-ecosystem: docker
     directory: /docker
     schedule: {interval: monthly}
+    ignore:
+      # Laravel 13 supports PHP 8.3-8.5 only; revisit when Laravel documents PHP 8.6 support.
+      - dependency-name: php
+        versions: [">=8.6"]
