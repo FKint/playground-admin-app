@@ -6984,16 +6984,16 @@
         },
         {
             "name": "yajra/laravel-datatables-oracle",
-            "version": "v13.3.2",
+            "version": "v13.4.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yajra/laravel-datatables.git",
-                "reference": "b2e9cf83d4c964101b5d375dc0a8c8cbb544d13e"
+                "reference": "b29020949bfe8ab7858bd15f6552af8011ce9690"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yajra/laravel-datatables/zipball/b2e9cf83d4c964101b5d375dc0a8c8cbb544d13e",
-                "reference": "b2e9cf83d4c964101b5d375dc0a8c8cbb544d13e",
+                "url": "https://api.github.com/repos/yajra/laravel-datatables/zipball/b29020949bfe8ab7858bd15f6552af8011ce9690",
+                "reference": "b29020949bfe8ab7858bd15f6552af8011ce9690",
                 "shasum": ""
             },
             "require": {
@@ -7004,6 +7004,9 @@
                 "illuminate/view": "^13",
                 "php": "^8.3"
             },
+            "conflict": {
+                "yajra/laravel-datatables-buttons": "<13.3.1"
+            },
             "require-dev": {
                 "algolia/algoliasearch-client-php": "^3.4.1",
                 "larastan/larastan": "^3.1.0",
@@ -7011,9 +7014,11 @@
                 "laravel/scout": "^10.8.3",
                 "meilisearch/meilisearch-php": "^1.6.1",
                 "orchestra/testbench": "^11",
-                "rector/rector": "^2.0"
+                "rector/rector": "^2.0",
+                "staudenmeir/eloquent-has-many-deep": "^1.22"
             },
             "suggest": {
+                "staudenmeir/eloquent-has-many-deep": "Support for HasManyDeep relationships.",
                 "yajra/laravel-datatables-buttons": "Plugin for server-side exporting of dataTables.",
                 "yajra/laravel-datatables-editor": "Plugin to use DataTables Editor (requires a license).",
                 "yajra/laravel-datatables-export": "Plugin for server-side exporting using livewire and queue worker.",
@@ -7061,7 +7066,7 @@
             ],
             "support": {
                 "issues": "https://github.com/yajra/laravel-datatables/issues",
-                "source": "https://github.com/yajra/laravel-datatables/tree/v13.3.2"
+                "source": "https://github.com/yajra/laravel-datatables/tree/v13.4.2"
             },
             "funding": [
                 {
@@ -7069,7 +7074,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-27T09:55:40+00:00"
+            "time": "2026-12-26T10:08:33+00:00"
         }
     ],
     "packages-dev": [
